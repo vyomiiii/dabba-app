@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dabba App (Mobile)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        
+        /* * Mobile App Frame Styles: 
+         * Constrains the app to a typical phone width and centers it 
+         */
+        #app-wrapper {
+            max-width: 450px; /* Max width of a typical large smartphone */
+            margin: 0 auto; /* Center the wrapper */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Subtle shadow to frame the app */
+            min-height: 100vh; /* Ensures it takes up full screen height */
+            position: relative; /* Needed for bottom-nav positioning */
+            background-color: #f9fafb; /* Matches the body background color */
+        }
+        
+        /* Ensures the fixed elements are constrained to the mobile frame */
+        #bottom-nav, #action-section {
+            max-width: 450px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        primary: '#E23744',
+                        secondary: '#FF6B6B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <div id="app-wrapper">
+
+        <div id="home-view" class="min-h-screen pb-20">
+            <div id="header" class="bg-white shadow-sm sticky top-0 z-50">
+                <div class="px-4 py-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-bowl-food text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-gray-900">Dabba</h1>
+                                <p class="text-xs text-gray-500">IIT Bombay</p>
+                            </div>
+                        </div>
+                        <button onclick="showView('profile-view')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Profile" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="hero-section" class="bg-gradient-to-br from-primary to-secondary px-4 py-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-white/80 text-sm mb-1">Good Evening,</p>
+                        <h2 class="text-white text-2xl font-bold">Arjun Kumar</h2>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-4 py-2 text-center">
+                        <p class="text-white/80 text-xs">CP Balance</p>
+                        <p class="text-white text-xl font-bold">450</p>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-white/80 text-sm mb-1">Meal Streak</p>
+                        <p class="text-white text-3xl font-bold">12 <span class="text-lg">days</span></p>
+                    </div>
+                    <div class="text-5xl">🔥</div>
+                </div>
+            </div>
+            
+            <div id="quick-actions" class="px-4 -mt-4">
+                <div class="bg-white rounded-2xl shadow-lg p-4">
+                    <h3 class="font-bold text-gray-900 mb-3">Quick Actions</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="showView('order-view')" class="bg-primary/5 border-2 border-primary rounded-xl p-4 flex flex-col items-center gap-2 hover:bg-primary/10 transition">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-plus text-white text-xl"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-900">New Order</span>
+                        </button>
+                        <button onclick="showView('tracking-view')" class="bg-gray-50 border-2 border-gray-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:bg-gray-100 transition">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot text-white text-xl"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-900">Track Order</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="campus-food-links" class="px-4 mt-6">
+                <h3 class="font-bold text-gray-900 mb-3">Campus Food</h3>
+                <div class="space-y-3">
+                    <button onclick="showView('mess-menu-view')" class="w-full bg-white rounded-xl shadow-sm p-4 flex items-center justify-between hover:shadow-md transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-utensils text-orange-500 text-xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-semibold text-gray-900">Mess Menus</p>
+                                <p class="text-xs text-gray-500">Today's offerings</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </button>
+                    <button onclick="showCanteenModal()" class="w-full bg-white rounded-xl shadow-sm p-4 flex items-center justify-between hover:shadow-md transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-store text-green-500 text-xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-semibold text-gray-900">Canteens</p>
+                                <p class="text-xs text-gray-500">Order from stalls</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </button>
+                    <button onclick="showView('tracking-view')" class="w-full bg-white rounded-xl shadow-sm p-4 flex items-center justify-between hover:shadow-md transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-user-group text-purple-500 text-xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-semibold text-gray-900">Group Orders</p>
+                                <p class="text-xs text-gray-500">Order with friends</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="recent-orders" class="px-4 mt-6 mb-6">
+                <h3 class="font-bold text-gray-900 mb-3">Recent Orders</h3>
+                <div class="space-y-3">
+                    <div class="bg-white rounded-xl shadow-sm p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-bowl-rice text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">H8 Mess</p>
+                                    <p class="text-xs text-gray-500">Today, 1:30 PM</p>
+                                </div>
+                            </div>
+                            <span class="text-green-600 text-xs font-semibold bg-green-50 px-3 py-1 rounded-full">Delivered</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Lunch - Veg Thali</span>
+                            <span class="font-bold text-gray-900">₹10</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-bowl-rice text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">H10 Mess</p>
+                                    <p class="text-xs text-gray-500">Yesterday, 8:00 PM</p>
+                                </div>
+                            </div>
+                            <span class="text-green-600 text-xs font-semibold bg-green-50 px-3 py-1 rounded-full">Delivered</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Dinner - Non-Veg Thali</span>
+                            <span class="font-bold text-gray-900">₹70</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="order-view" class="hidden min-h-screen pb-32">
+            <div id="header" class="bg-white shadow-sm sticky top-0 z-50 px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="showView('home-view')" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                        <i class="fa-solid fa-arrow-left text-gray-700"></i>
+                    </button>
+                    <h2 class="text-lg font-bold text-gray-900">New Order</h2>
+                </div>
+            </div>
+
+            <div id="meal-timing-section" class="px-4 py-4">
+                <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-5 mb-4 shadow-lg">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <p class="text-white/80 text-sm mb-1">Ordering for</p>
+                            <p class="text-white text-2xl font-bold" id="selected-meal-display">Lunch</p>
+                        </div>
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-clock text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3">
+                        <p class="text-white/80 text-xs mb-1">Delivery Window</p>
+                        <p class="text-white text-lg font-semibold" id="delivery-window">1:15 PM - 1:30 PM</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">Select Meal Time</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectMealTime('breakfast')" class="meal-time-btn border-2 border-gray-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-primary transition">
+                            <i class="fa-solid fa-mug-hot text-2xl text-gray-400"></i>
+                            <span class="text-sm font-semibold text-gray-700">Breakfast</span>
+                            <span class="text-xs text-gray-500">7:00 - 9:00 AM</span>
+                        </button>
+                        <button onclick="selectMealTime('lunch')" class="meal-time-btn border-2 border-primary bg-primary/5 rounded-xl p-4 flex flex-col items-center gap-2">
+                            <i class="fa-solid fa-bowl-rice text-2xl text-primary"></i>
+                            <span class="text-sm font-semibold text-primary">Lunch</span>
+                            <span class="text-xs text-primary/70">1:00 - 2:30 PM</span>
+                        </button>
+                        <button onclick="selectMealTime('snacks')" class="meal-time-btn border-2 border-gray-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-primary transition">
+                            <i class="fa-solid fa-cookie-bite text-2xl text-gray-400"></i>
+                            <span class="text-sm font-semibold text-gray-700">Snacks</span>
+                            <span class="text-xs text-gray-500">5:00 - 6:00 PM</span>
+                        </button>
+                        <button onclick="selectMealTime('dinner')" class="meal-time-btn border-2 border-gray-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-primary transition">
+                            <i class="fa-solid fa-utensils text-2xl text-gray-400"></i>
+                            <span class="text-sm font-semibold text-gray-700">Dinner</span>
+                            <span class="text-xs text-gray-500">8:00 - 10:00 PM</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mess-selection-section" class="px-4 mb-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">Select Mess</label>
+                    <select id="mess-selector" onchange="updateMessSelection()" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-900 font-medium focus:border-primary focus:outline-none appearance-none bg-white cursor-pointer">
+                        <option value="h8">H8 Mess (Your Hostel)</option>
+                        <option value="h1">H1 Mess</option>
+                        <option value="h10">H10 Mess</option>
+                        <option value="h12">H12 Mess</option>
+                        <option value="h13">H13 Mess</option>
+                        <option value="h15">H15 Mess</option>
+                        <option value="h16">H16 Mess</option>
+                    </select>
+                    <div id="cross-mess-info" class="hidden mt-3 bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-start gap-2">
+                        <i class="fa-solid fa-info-circle text-blue-500 text-sm mt-0.5"></i>
+                        <p class="text-xs text-blue-700">Cross-mess orders include meal cost (₹60) + delivery fee (₹10)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="menu-section" class="px-4 mb-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-900">Today's Menu</h3>
+                        <button onclick="showNutritionalInfo()" class="text-primary text-xs font-semibold flex items-center gap-1 hover:underline">
+                            <i class="fa-solid fa-sparkles"></i>
+                            AI Insights
+                        </button>
+                    </div>
+                    <div id="menu-items" class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 bg-gradient-to-r from-green-50 to-green-50/50 border-2 border-green-200 rounded-xl">
+                            <i class="fa-solid fa-circle-check text-green-500 text-xl mt-1"></i>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-900">Veg Thali</p>
+                                <p class="text-xs text-gray-600 mt-1">Dal Tadka, Jeera Rice, 3 Rotis, Mix Veg Sabzi, Salad, Papad</p>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <span class="text-xs text-green-600 font-medium flex items-center gap-1">
+                                        <i class="fa-solid fa-leaf"></i>
+                                        Vegetarian
+                                    </span>
+                                    <span class="text-xs text-gray-500">~550 kcal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-xl border-2 border-gray-200">
+                            <i class="fa-solid fa-drumstick-bite text-red-500 text-xl mt-1"></i>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-900">Non-Veg Thali</p>
+                                <p class="text-xs text-gray-600 mt-1">Chicken Curry, Jeera Rice, 3 Rotis, Dal, Salad, Papad</p>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <span class="text-xs text-red-600 font-medium flex items-center gap-1">
+                                        <i class="fa-solid fa-drumstick-bite"></i>
+                                        Non-Veg
+                                    </span>
+                                    <span class="text-xs text-gray-500">~680 kcal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="schedule-section" class="px-4 mb-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-sm font-semibold text-gray-900">Smart Schedule</label>
+                        <button onclick="toggleSchedule()" id="schedule-toggle" class="relative w-14 h-7 bg-gray-200 rounded-full transition">
+                            <div class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition"></div>
+                        </button>
+                    </div>
+                    <div id="schedule-options" class="hidden space-y-3 mt-4">
+                        <div class="bg-gradient-to-r from-purple-50 to-purple-50/50 border border-purple-200 rounded-xl p-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-clock text-purple-500"></i>
+                                <p class="text-sm font-semibold text-gray-900">Set Delivery Time</p>
+                            </div>
+                            <input type="time" value="13:15" class="w-full border-2 border-purple-200 rounded-lg px-3 py-2 text-sm focus:border-purple-400 focus:outline-none">
+                            <p class="text-xs text-gray-500 mt-2">We'll deliver within 15 minutes of this time</p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-start gap-2">
+                            <i class="fa-solid fa-lightbulb text-blue-500 text-sm mt-0.5"></i>
+                            <div>
+                                <p class="text-xs font-semibold text-blue-900 mb-1">AI Recommendation</p>
+                                <p class="text-xs text-blue-700">Based on your schedule, 1:20 PM works best for your break</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pickup-hub-section" class="px-4 mb-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <label class="block text-sm font-semibold text-gray-900 mb-3">Pickup Hub</label>
+                    <select id="hub-selector" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-900 font-medium focus:border-primary focus:outline-none appearance-none bg-white cursor-pointer">
+                        <option>L3 Lecture Hall</option>
+                        <option>VMCC Entrance</option>
+                        <option>H8 Hostel Gate</option>
+                        <option>Library Entrance</option>
+                        <option>SOM Building</option>
+                        <option>LT Lawns</option>
+                    </select>
+                    <div class="mt-3 bg-orange-50 border border-orange-200 rounded-xl p-3 flex items-start gap-2">
+                        <i class="fa-solid fa-map-pin text-orange-500 text-sm mt-0.5"></i>
+                        <p class="text-xs text-orange-700">Your meal will be placed at a secure slot. You'll receive a unique code for pickup.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="group-order-section" class="px-4 mb-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-sm font-semibold text-gray-900">Create Group Order</label>
+                        <button onclick="toggleGroupOrder()" id="group-toggle" class="relative w-14 h-7 bg-gray-200 rounded-full transition">
+                            <div class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition"></div>
+                        </button>
+                    </div>
+                    <div id="group-order-options" class="hidden space-y-3 mt-4">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <p class="text-sm font-semibold text-gray-900">Invite Friends</p>
+                                <button onclick="generateGroupMessage()" class="text-xs text-primary font-semibold flex items-center gap-1 hover:underline">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                    AI Message
+                                </button>
+                            </div>
+                            <button class="w-full bg-white border-2 border-dashed border-purple-300 rounded-xl py-3 text-purple-600 font-semibold hover:bg-purple-50 transition">
+                                <i class="fa-solid fa-user-plus mr-2"></i>
+                                Add Friends
+                            </button>
+                            <p class="text-xs text-gray-500 mt-2 text-center">Order together and meet at the Hub!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="price-section" class="px-4 mb-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <h3 class="font-semibold text-gray-900 mb-4">Price Breakdown</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm items-center">
+                            <span class="text-gray-600">Meal Cost</span>
+                            <span id="meal-cost" class="font-semibold text-gray-900">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm items-center">
+                            <span class="text-gray-600">Delivery Fee</span>
+                            <span class="font-semibold text-gray-900">₹10.00</span>
+                        </div>
+                        <div class="border-t-2 border-gray-100 pt-3 flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-lg">Total</span>
+                            <span id="total-price" class="font-bold text-primary text-2xl">₹10.00</span>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded-xl p-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-star text-green-500"></i>
+                                <span class="text-xs font-semibold text-green-700">You'll earn 10 CP</span>
+                            </div>
+                            <span class="text-xs text-green-600">+1 Streak Day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="action-section" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-4 z-40">
+                <button onclick="placeOrder()" class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check-circle text-xl"></i>
+                    Place Order
+                </button>
+            </div>
+        </div>
+
+        <div id="tracking-view" class="hidden min-h-screen pb-20">
+            <div class="bg-white shadow-sm sticky top-0 z-50 px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="showView('home-view')" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-left text-gray-700"></i>
+                    </button>
+                    <h2 class="text-lg font-bold text-gray-900">Live Tracking</h2>
+                </div>
+            </div>
+            <div class="bg-gray-200 h-[400px] relative">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/e01326c00c-b90199f3b6f0044af7f9.png" alt="IIT Bombay campus map with delivery route marked, modern minimal style" />
+                <div class="absolute top-4 left-4 bg-white rounded-xl shadow-lg px-4 py-2">
+                    <p class="text-xs text-gray-500">Estimated Arrival</p>
+                    <p class="text-lg font-bold text-primary">8 mins</p>
+                </div>
+                <div class="absolute bottom-4 right-4 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg animate-pulse">
+                    <i class="fa-solid fa-motorcycle text-white text-xl"></i>
+                </div>
+            </div>
+            <div class="px-4 py-4">
+                <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-gray-900">Order Status</h3>
+                        <span class="text-primary text-sm font-semibold bg-primary/10 px-3 py-1 rounded-full">In Transit</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-check text-white text-xs"></i>
+                                </div>
+                                <div class="w-0.5 h-12 bg-green-500"></div>
+                            </div>
+                            <div class="flex-1 pb-4">
+                                <p class="font-semibold text-gray-900">Order Confirmed</p>
+                                <p class="text-xs text-gray-500">1:05 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-check text-white text-xs"></i>
+                                </div>
+                                <div class="w-0.5 h-12 bg-green-500"></div>
+                            </div>
+                            <div class="flex-1 pb-4">
+                                <p class="font-semibold text-gray-900">Food Prepared</p>
+                                <p class="text-xs text-gray-500">1:12 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center animate-pulse">
+                                    <i class="fa-solid fa-motorcycle text-white text-xs"></i>
+                                </div>
+                                <div class="w-0.5 h-12 bg-gray-300"></div>
+                            </div>
+                            <div class="flex-1 pb-4">
+                                <p class="font-semibold text-gray-900">Out for Delivery</p>
+                                <p class="text-xs text-gray-500">Arriving soon</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-location-dot text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-400">Delivered to Hub</p>
+                                <p class="text-xs text-gray-400">Pending</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-4 mb-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-white">Your Dabba Slot</h3>
+                        <i class="fa-solid fa-qrcode text-white text-2xl"></i>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-xl p-6 text-center">
+                        <p class="text-white/80 text-sm mb-2">Pickup Code</p>
+                        <p class="text-white text-5xl font-bold tracking-wider">A38</p>
+                    </div>
+                    <p class="text-white/80 text-xs mt-3 text-center">Show this code at L3 Lecture Hall Hub</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-semibold text-gray-900">Group Order Status</h3>
+                        <span class="text-xs text-gray-500">3 members</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" class="w-8 h-8 rounded-full">
+                                <span class="text-sm font-medium text-gray-900">You</span>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-green-500"></i>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" class="w-8 h-8 rounded-full">
+                                <span class="text-sm font-medium text-gray-900">Rahul</span>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-green-500"></i>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" class="w-8 h-8 rounded-full">
+                                <span class="text-sm font-medium text-gray-900">Priya</span>
+                            </div>
+                            <i class="fa-solid fa-clock text-orange-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mess-menu-view" class="hidden min-h-screen pb-20">
+            <div class="bg-white shadow-sm sticky top-0 z-50 px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="showView('home-view')" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-left text-gray-700"></i>
+                    </button>
+                    <h2 class="text-lg font-bold text-gray-900">Mess Menus</h2>
+                </div>
+            </div>
+            <div class="px-4 py-4">
+                <div class="flex gap-2 mb-4 overflow-x-auto pb-2">
+                    <button onclick="selectMeal('breakfast')" class="meal-tab px-4 py-2 rounded-full bg-primary text-white font-semibold whitespace-nowrap">Breakfast</button>
+                    <button onclick="selectMeal('lunch')" class="meal-tab px-4 py-2 rounded-full bg-gray-100 text-gray-600 font-semibold whitespace-nowrap">Lunch</button>
+                    <button onclick="selectMeal('snacks')" class="meal-tab px-4 py-2 rounded-full bg-gray-100 text-gray-600 font-semibold whitespace-nowrap">Snacks</button>
+                    <button onclick="selectMeal('dinner')" class="meal-tab px-4 py-2 rounded-full bg-gray-100 text-gray-600 font-semibold whitespace-nowrap">Dinner</button>
+                </div>
+                <div id="breakfast-menu">
+                    <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-gray-900">H8 Mess</h3>
+                            <span class="text-xs text-green-600 font-semibold bg-green-50 px-3 py-1 rounded-full">Available</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle text-orange-500 text-xs mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Poha</p>
+                                    <p class="text-xs text-gray-500">With sev and lemon</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle text-orange-500 text-xs mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Idli Sambhar</p>
+                                    <p class="text-xs text-gray-500">3 pieces with chutney</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle text-orange-500 text-xs mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Bread & Jam</p>
+                                    <p class="text-xs text-gray-500">4 slices with butter</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="showView('order-view')" class="w-full mt-4 bg-primary/10 text-primary font-semibold py-3 rounded-xl hover:bg-primary/20 transition"> Order Now </button>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-gray-900">H10 Mess</h3>
+                            <span class="text-xs text-green-600 font-semibold bg-green-50 px-3 py-1 rounded-full">Available</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle text-orange-500 text-xs mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Upma</p>
+                                    <p class="text-xs text-gray-500">South Indian style</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle text-orange-500 text-xs mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Paratha</p>
+                                    <p class="text-xs text-gray-500">2 pieces with curd</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="showView('order-view')" class="w-full mt-4 bg-primary/10 text-primary font-semibold py-3 rounded-xl hover:bg-primary/20 transition"> Order Now </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile-view" class="hidden min-h-screen pb-20">
+            <div class="bg-gradient-to-br from-primary to-secondary h-[200px]">
+                <div class="px-4 py-3">
+                    <button onclick="showView('home-view')" class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-left text-white"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center mt-4">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-white text-2xl font-bold mt-3">Arjun Kumar</h2>
+                    <p class="text-white/80 text-sm">H8 Hostel • CSE</p>
+                </div>
+            </div>
+            <div class="px-4 -mt-8">
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="bg-white rounded-2xl shadow-sm p-4 text-center">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-fire text-orange-500 text-xl"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-900">12</p>
+                        <p class="text-xs text-gray-500">Day Streak</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm p-4 text-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-star text-purple-500 text-xl"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-900">450</p>
+                        <p class="text-xs text-gray-500">CP Points</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+                    <h3 class="font-bold text-gray-900 mb-4">Account Details</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">Email</p>
+                                <p class="text-sm font-medium text-gray-900">arjun.kumar@iitb.ac.in</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gray-400"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">Phone</p>
+                                <p class="text-sm font-medium text-gray-900">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-building text-gray-400"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">Hostel</p>
+                                <p class="text-sm font-medium text-gray-900">H8 - Room 204</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+                    <h3 class="font-bold text-gray-900 mb-4">Preferences</h3>
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-bell text-gray-400"></i>
+                                <span class="text-sm font-medium text-gray-900">Notifications</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                        </button>
+                        <button class="w-full flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clock text-gray-400"></i>
+                                <span class="text-sm font-medium text-gray-900">Meal Schedule</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                        </button>
+                        <button class="w-full flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-credit-card text-gray-400"></i>
+                                <span class="text-sm font-medium text-gray-900">Payment Methods</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="w-full bg-red-50 text-red-600 font-semibold py-4 rounded-xl hover:bg-red-100 transition mb-6">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div id="canteen-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+            <div class="bg-white rounded-2xl p-6 max-w-sm w-full">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-solid fa-store text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Canteens Coming Soon!</h3>
+                    <p class="text-sm text-gray-600">We're working on bringing campus canteens and stalls to Dabba. Stay tuned!</p>
+                </div>
+                <button onclick="hideCanteenModal()" class="w-full bg-primary text-white font-semibold py-3 rounded-xl hover:bg-primary/90 transition"> Got it </button>
+            </div>
+        </div>
+        
+        <div id="ai-insights-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+            <div class="bg-white rounded-2xl p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sparkles text-primary"></i>
+                        AI Nutritional Insights
+                    </h3>
+                    <button onclick="hideAIModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                        <i class="fa-solid fa-times text-gray-600"></i>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-green-50 to-green-50/50 border border-green-200 rounded-xl p-4">
+                        <p class="font-semibold text-gray-900 mb-2">Veg Thali</p>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <p><span class="font-semibold">Calories:</span> ~550 kcal</p>
+                            <p><span class="font-semibold">Protein:</span> 18g</p>
+                            <p><span class="font-semibold">Carbs:</span> 85g</p>
+                            <p><span class="font-semibold">Fat:</span> 12g</p>
+                            <div class="mt-3 pt-3 border-t border-green-200">
+                                <p class="text-xs text-green-700"><i class="fa-solid fa-lightbulb mr-1"></i> Balanced meal with good fiber content from dal and vegetables. Perfect for sustained energy through afternoon classes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-red-50 to-red-50/50 border border-red-200 rounded-xl p-4">
+                        <p class="font-semibold text-gray-900 mb-2">Non-Veg Thali</p>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <p><span class="font-semibold">Calories:</span> ~680 kcal</p>
+                            <p><span class="font-semibold">Protein:</span> 32g</p>
+                            <p><span class="font-semibold">Carbs:</span> 78g</p>
+                            <p><span class="font-semibold">Fat:</span> 22g</p>
+                            <div class="mt-3 pt-3 border-t border-red-200">
+                                <p class="text-xs text-red-700"><i class="fa-solid fa-lightbulb mr-1"></i> High protein content supports muscle recovery after physical activity. Great choice if you have sports or gym planned.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="group-message-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+            <div class="bg-white rounded-2xl p-6 max-w-md w-full">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sparkles text-primary"></i>
+                        Group Meetup Message
+                    </h3>
+                    <button onclick="hideGroupMessageModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                        <i class="fa-solid fa-times text-gray-600"></i>
+                    </button>
+                </div>
+                <div class="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-4 mb-4">
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        "Hey everyone! 🍽️ Ordering lunch from H8 Mess for 1:20 PM. Meeting at L3 Lecture Hall Hub. Let's grab our dabbas and catch the new episode of that show on the Hub TV! Who's in? 📺"
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="copyGroupMessage()" class="flex-1 bg-primary/10 text-primary font-semibold py-3 rounded-xl hover:bg-primary/20 transition">
+                        <i class="fa-solid fa-copy mr-2"></i>
+                        Copy
+                    </button>
+                    <button onclick="shareGroupMessage()" class="flex-1 bg-primary text-white font-semibold py-3 rounded-xl hover:bg-primary/90 transition">
+                        <i class="fa-solid fa-share mr-2"></i>
+                        Share
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="success-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+            <div class="bg-white rounded-2xl p-6 max-w-sm w-full text-center">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-check text-green-500 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Order Placed!</h3>
+                <p class="text-sm text-gray-600 mb-4">Your meal is being prepared. We'll notify you when it's on the way.</p>
+                <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl p-4 mb-4">
+                    <p class="text-xs text-gray-600 mb-1">Your Dabba Slot Code</p>
+                    <p class="text-4xl font-bold text-primary">A38</p>
+                </div>
+                <button onclick="goToTracking()" class="w-full bg-primary text-white font-semibold py-3 rounded-xl hover:bg-primary/90 transition">
+                    Track Order
+                </button>
+            </div>
+        </div>
+
+        <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 z-40">
+            <div class="flex items-center justify-around">
+                <button onclick="showView('home-view')" class="nav-btn flex flex-col items-center gap-1 text-primary">
+                    <i class="fa-solid fa-house text-xl"></i>
+                    <span class="text-xs font-semibold">Home</span>
+                </button>
+                <button onclick="showView('order-view')" class="nav-btn flex flex-col items-center gap-1 text-gray-400">
+                    <i class="fa-solid fa-plus-circle text-xl"></i>
+                    <span class="text-xs font-semibold">Order</span>
+                </button>
+                <button onclick="showView('tracking-view')" class="nav-btn flex flex-col items-center gap-1 text-gray-400">
+                    <i class="fa-solid fa-location-dot text-xl"></i>
+                    <span class="text-xs font-semibold">Track</span>
+                </button>
+                <button onclick="showView('profile-view')" class="nav-btn flex flex-col items-center gap-1 text-gray-400">
+                    <i class="fa-solid fa-user text-xl"></i>
+                    <span class="text-xs font-semibold">Profile</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+    
+    <script>
+        // --- Global State ---
+        let currentMeal = 'lunch';
+        let isScheduleEnabled = false;
+        let isGroupOrderEnabled = false;
+        
+        // --- Core Navigation Functions ---
+
+        function showView(viewId) {
+            const views = ['home-view', 'order-view', 'tracking-view', 'mess-menu-view', 'profile-view'];
+            views.forEach(view => {
+                document.getElementById(view).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            // Hide the fixed button action section unless we are on the new order view
+            document.getElementById('action-section').classList.add('hidden');
+            if (viewId === 'order-view') {
+                 document.getElementById('action-section').classList.remove('hidden');
+            }
+
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('text-primary');
+                btn.classList.add('text-gray-400');
+            });
+            
+            // Highlight the active bottom nav button
+            const navMap = { 'home-view': 0, 'order-view': 1, 'tracking-view': 2, 'profile-view': 3 };
+            const index = navMap[viewId];
+            if (index !== undefined) {
+                navBtns[index].classList.remove('text-gray-400');
+                navBtns[index].classList.add('text-primary');
+            }
+            
+            // If navigating to order view, ensure meal time selection is correct
+            if (viewId === 'order-view') {
+                selectMealTime(currentMeal);
+            }
+        }
+
+        // --- Order Page Specific Functions (New) ---
+
+        function selectMealTime(meal) {
+            currentMeal = meal;
+            const buttons = document.querySelectorAll('#meal-timing-section .meal-time-btn');
+            
+            const mealData = {
+                'breakfast': { name: 'Breakfast', window: '7:30 AM - 7:45 AM', iconClass: 'fa-mug-hot', time: '07:30' },
+                'lunch': { name: 'Lunch', window: '1:15 PM - 1:30 PM', iconClass: 'fa-bowl-rice', time: '13:15' },
+                'snacks': { name: 'Snacks', window: '5:15 PM - 5:30 PM', iconClass: 'fa-cookie-bite', time: '17:15' },
+                'dinner': { name: 'Dinner', window: '8:30 PM - 8:45 PM', iconClass: 'fa-utensils', time: '20:30' }
+            };
+
+            buttons.forEach(btn => {
+                const mealId = btn.getAttribute('onclick').match(/'([^']*)'/)[1];
+                const icon = btn.querySelector('i');
+                const text = btn.querySelectorAll('span');
+                
+                // Reset styling
+                btn.classList.remove('border-primary', 'bg-primary/5');
+                btn.classList.add('border-gray-200');
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-gray-400');
+                text.forEach(t => {
+                    t.classList.remove('text-primary', 'text-primary/70');
+                    t.classList.add('text-gray-700', 'text-gray-500');
+                });
+                
+                // Apply active styling
+                if (mealId === currentMeal) {
+                    btn.classList.remove('border-gray-200');
+                    btn.classList.add('border-primary', 'bg-primary/5');
+                    icon.classList.remove('text-gray-400');
+                    icon.classList.add('text-primary');
+                    text[0].classList.remove('text-gray-700');
+                    text[0].classList.add('text-primary');
+                    text[1].classList.remove('text-gray-500');
+                    text[1].classList.add('text-primary/70');
+                }
+            });
+            
+            document.getElementById('selected-meal-display').textContent = mealData[meal].name;
+            document.getElementById('delivery-window').textContent = mealData[meal].window;
+            
+            const timeInput = document.querySelector('#schedule-options input[type="time"]');
+            if (timeInput) {
+                 timeInput.value = mealData[meal].time;
+            }
+        }
+
+        function updateMessSelection() {
+            const selector = document.getElementById('mess-selector');
+            const mealCost = document.getElementById('meal-cost');
+            const totalPrice = document.getElementById('total-price');
+            const crossMessInfo = document.getElementById('cross-mess-info');
+            const deliveryFee = 10.00;
+
+            if(selector.value === 'h8') {
+                const cost = 0.00;
+                mealCost.textContent = '₹' + cost.toFixed(2);
+                totalPrice.textContent = '₹' + (cost + deliveryFee).toFixed(2);
+                crossMessInfo.classList.add('hidden');
+            } else {
+                const cost = 60.00; 
+                mealCost.textContent = '₹' + cost.toFixed(2);
+                totalPrice.textContent = '₹' + (cost + deliveryFee).toFixed(2);
+                crossMessInfo.classList.remove('hidden');
+            }
+        }
+
+        function toggleSchedule() {
+            isScheduleEnabled = !isScheduleEnabled;
+            const toggle = document.getElementById('schedule-toggle');
+            const options = document.getElementById('schedule-options');
+            const toggleBtn = toggle.querySelector('div');
+            
+            if(isScheduleEnabled) {
+                toggle.classList.remove('bg-gray-200');
+                toggle.classList.add('bg-primary');
+                toggleBtn.style.transform = 'translateX(28px)';
+                options.classList.remove('hidden');
+            } else {
+                toggle.classList.remove('bg-primary');
+                toggle.classList.add('bg-gray-200');
+                toggleBtn.style.transform = 'translateX(0)';
+                options.classList.add('hidden');
+            }
+        }
+
+        function toggleGroupOrder() {
+            isGroupOrderEnabled = !isGroupOrderEnabled;
+            const toggle = document.getElementById('group-toggle');
+            const options = document.getElementById('group-order-options');
+            const toggleBtn = toggle.querySelector('div');
+            
+            if(isGroupOrderEnabled) {
+                toggle.classList.remove('bg-gray-200');
+                toggle.classList.add('bg-primary');
+                toggleBtn.style.transform = 'translateX(28px)';
+                options.classList.remove('hidden');
+            } else {
+                toggle.classList.remove('bg-primary');
+                toggle.classList.add('bg-gray-200');
+                toggleBtn.style.transform = 'translateX(0)';
+                options.classList.add('hidden');
+            }
+        }
+
+        function placeOrder() {
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+        
+        function goToTracking() {
+            document.getElementById('success-modal').classList.add('hidden');
+            showView('tracking-view'); 
+        }
+
+        function showCanteenModal() {
+            document.getElementById('canteen-modal').classList.remove('hidden');
+        }
+
+        function hideCanteenModal() {
+            document.getElementById('canteen-modal').classList.add('hidden');
+        }
+
+        function selectMeal(meal) {
+            const tabs = document.querySelectorAll('#mess-menu-view .meal-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-primary', 'text-white');
+                tab.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            event.target.classList.remove('bg-gray-100', 'text-gray-600');
+            event.target.classList.add('bg-primary', 'text-white');
+        }
+
+        // --- Modal/Insight Functions (New) ---
+
+        function showNutritionalInfo() {
+            document.getElementById('ai-insights-modal').classList.remove('hidden');
+        }
+
+        function hideAIModal() {
+            document.getElementById('ai-insights-modal').classList.add('hidden');
+        }
+
+        function generateGroupMessage() {
+            document.getElementById('group-message-modal').classList.remove('hidden');
+        }
+
+        function hideGroupMessageModal() {
+            document.getElementById('group-message-modal').classList.add('hidden');
+        }
+
+        function copyGroupMessage() {
+            const message = "Hey everyone! 🍽️ Ordering lunch from H8 Mess for 1:20 PM. Meeting at L3 Lecture Hall Hub. Let's grab our dabbas and catch the new episode of that show on the Hub TV! Who's in? 📺";
+            navigator.clipboard.writeText(message).then(() => {
+                alert('Message copied to clipboard!');
+            }).catch(() => {
+                alert('Failed to copy message');
+            });
+        }
+
+        function shareGroupMessage() {
+            alert('Opening share options...');
+            hideGroupMessageModal();
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+             // 1. Start on the Home view
+             showView('home-view');
+             
+             // 2. Set default states for the Order view
+             selectMealTime('lunch');
+             updateMessSelection();
+        });
+    </script>
+    
+    <script>
+        (function() {
+            function blockEvent(e) {
+                if (!e) return false;
+                if (typeof e.preventDefault === 'function') e.preventDefault();
+                if (typeof e.stopPropagation === 'function') e.stopPropagation();
+                if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+                return false;
+            }
+            document.addEventListener('click', function(e) {
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                return blockEvent(e);
+            }, true);
+            document.addEventListener('submit', function(e) {
+                return blockEvent(e);
+            }, true);
+            try { window.open = function() { return null }; } catch (_) {}
+            try { var noop = function(){}; history.pushState = noop; history.replaceState = noop; } catch (_) {}
+            try { if (window.location) { window.location.assign = function(){}; window.location.replace = function(){}; } } catch (_) {}
+        })();
+    </script>
+</body>
+</html>
